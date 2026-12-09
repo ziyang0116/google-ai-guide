@@ -1,7 +1,33 @@
-title: Google AI 实战指南（Gemini / Antigravity / Gmail）
-description: 2026 Google AI 全家桶中文实用指南：Gmail 注册与接码排错、账号改区与 Google One 清理、Gemini Pro / Ultra (5x / 20x) 订阅对比与开通、Google Antigravity IDE / CLI 配置与避坑。
+title: Google AI 使用与排错指南（Gemini / Antigravity / Gmail）
+description: 2026 Google AI 中文使用与排错指南：Gmail 注册与验证排错、账号改区与 Google One 清理、Google AI Plus / Pro / Ultra 档位对比、全量权益激活手册与 Google Antigravity 实战配置。
+url: https://ziyang0116.github.io
+baseurl: /google-ai-guide
 lang: zh-CN
 theme: jekyll-theme-cayman
+markdown: GFM
+
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
+  - jekyll-relative-links
+  - jekyll-optional-front-matter
+  - jekyll-readme-index
+  - jekyll-default-layout
+  - jekyll-titles-from-headings
+
+relative_links:
+  enabled: true
+  collections: true
+
+titles_from_headings:
+  enabled: true
+  strip_title: false
+  collections: true
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+show_downloads: false

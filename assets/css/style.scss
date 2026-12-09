@@ -1,0 +1,115 @@
+---
+---
+
+@import "{{ site.theme }}";
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.75;
+  color: #24292f;
+}
+
+.page-header {
+  background-color: #1a365d;
+  background-image: linear-gradient(120deg, #162e4d, #1f5c6b);
+  padding: 2.2rem 1.5rem 1.6rem;
+}
+
+.page-header .project-name {
+  font-size: 1.85rem;
+  margin-bottom: 0.4rem;
+}
+
+.header-title-link {
+  color: #fff;
+  text-decoration: none;
+}
+
+.header-title-link:hover {
+  text-decoration: none;
+  opacity: 0.92;
+}
+
+.page-header .project-tagline {
+  font-size: 0.98rem;
+  max-width: 52rem;
+  margin: 0 auto 1.2rem;
+  opacity: 0.88;
+  line-height: 1.6;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 0.8rem;
+}
+
+.site-nav .nav-link {
+  display: inline-block;
+  padding: 0.35rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.site-nav .nav-link:hover,
+.site-nav .nav-link.active {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #fff;
+  text-decoration: none;
+}
+
+.main-content {
+  max-width: 62rem;
+  padding: 2rem 2rem;
+  font-size: 1rem;
+}
+
+.main-content h1,
+.main-content h2,
+.main-content h3 {
+  color: #16324f;
+  font-weight: 600;
+}
+
+.main-content table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  font-size: 0.92rem;
+}
+
+.main-content table th {
+  background-color: #f6f8fa;
+  white-space: nowrap;
+}
+
+.main-content blockquote {
+  background-color: #f8fafc;
+  border-left: 4px solid #1f5c6b;
+  padding: 0.65rem 1rem;
+  color: #334155;
+  border-radius: 0 4px 4px 0;
+}
+
+.main-content code {
+  background-color: #f3f6fa;
+  color: #1e293b;
+}
+
+@media screen and (max-width: 42em) {
+  .main-content {
+    padding: 1.25rem 1rem;
+  }
+  .page-header .project-name {
+    font-size: 1.4rem;
+  }
+}

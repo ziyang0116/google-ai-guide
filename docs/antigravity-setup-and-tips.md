@@ -1,8 +1,8 @@
 # Google Antigravity 配置与实战技巧（2026）
 
-**Google Antigravity（简称 AGY / 反重力）** 是 Google 推出的 AI-first Agent 开发平台，提供 **Antigravity App（桌面端 2.0）**、**Antigravity IDE（独立编辑器）**、**主流 IDE 扩展**（VS Code / JetBrains / Zed / Xcode 等）以及 **Antigravity CLI（`agy`）** 四种入口。
+**Google Antigravity（简称 AGY）** 是 Google 推出的 AI-first Agent 开发平台，提供 **Antigravity App（桌面端 2.0）**、**Antigravity IDE（独立编辑器）**、**主流 IDE 扩展**（VS Code / JetBrains / Zed / Xcode 等）以及 **Antigravity CLI（`agy`）** 四种入口。
 
-本文整理国内开发者上手 Antigravity 时最常遇到的安装、账号认证、自定义扩展和多账号隔离实践。
+本文整理国内开发者在使用 Antigravity 时最常见的选型、认证机制、项目定制、多账号隔离与网络排错实践。
 
 ---
 
@@ -10,13 +10,13 @@
 
 | 客户端形态 | 核心特点 | 适合场景 |
 | --- | --- | --- |
-| **Antigravity App（2.0）** | 独立的 Agent 任务指挥中心：左侧项目/会话列表、支持子代理（Subagents）、后台定时任务、Artifact 预览与浏览器联动 | 同时推进多个任务、把大块调研/实现/测试交给 Agent 后台跑 |
-| **Antigravity IDE** | 基于 VS Code 打造的独立 AI 编辑器：Tab 预测补全、`Cmd/Ctrl+I` 行内修改、侧边栏 Agent、可视化 Diff | 习惯在编辑器内边看代码边和 AI 结对编程 |
-| **IDE Extensions** | 装进你现有的 VS Code / JetBrains / Xcode / Zed | 不想换编辑器、保留原有插件和快捷键习惯 |
-| **Antigravity CLI (`agy`)** | 轻量终端交互界面，支持 Headless 无头模式、斜杠命令、快速脚本化调用 | 喜欢纯终端工作流、SSH 远程开发或自动化流水线 |
+| **Antigravity App（2.0）** | 独立的 Agent 任务指挥中心：左侧项目/会话列表、支持子代理（Subagents）、后台定时任务、Artifact 预览与浏览器联动 | 并行推进多个任务、将调研/实现/验证交给 Agent 后台执行 |
+| **Antigravity IDE** | 基于 VS Code 构建的独立 AI 编辑器：Tab 预测补全、`Cmd/Ctrl+I` 行内修改、侧边栏 Agent、可视化 Diff | 习惯在编辑器内边读代码边与 AI 结对编程 |
+| **IDE Extensions** | 安装在现有的 VS Code / JetBrains / Xcode / Zed 中 | 希望保留原有编辑器配置、插件与快捷键习惯 |
+| **Antigravity CLI (`agy`)** | 轻量终端交互入口，支持 Headless 无头模式、斜杠命令与脚本化调用 | 终端工作流、SSH 远程开发或 CI/自动化流水线 |
 
-官方下载与最新文档索引：
-* 官网下载：`https://antigravity.google/download`
+官方入口：
+* 下载页：`https://antigravity.google/download`
 * 官方文档总索引：`https://antigravity.google/llms.txt`
 
 ---
@@ -24,69 +24,70 @@
 ## 二、认证机制与订阅额度说明
 
 1. **本地统一认证层**：
-   * Antigravity App、Antigravity CLI（`agy`）和 IDE 扩展在同一台电脑的同一个操作系统用户下**共享同一套本地登录态**。在一个客户端登录个人 Google 账号后，其他本地入口会自动同步生效。
+   * 在同一台机器的同一个操作系统用户下，Antigravity App、Antigravity CLI（`agy`）与 IDE 扩展**共享同一套本地登录态**。在任一客户端登录个人 Google 账号后，其他本地入口会自动复用。
 2. **个人账号 vs Workspace 账号**：
-   * 个人 Google 账号的 **Free / Google AI Pro / Google AI Ultra** 订阅可直接用于 Antigravity，不同档位对应不同的高阶模型调用配额；
-   * 注意：**Google Workspace 企业邮箱套餐通常不直接包含个人版 Antigravity 订阅额度**，企业账号需走 Google Cloud / Gemini Enterprise 授权或按量计费。
-3. **如果你频繁撞额度限制**：
-   * 轻度日常开发建议先用 **Google AI Pro**；重度多文件重构或长时间跑多 Agent 建议看 **Ultra 5x / 20x**（档位区别与开通参考见 [Gemini 选购指南](./gemini-pro-vs-ultra.md)）。
+   * 个人 Google 账号的 **Free / Google AI Plus / Google AI Pro / Google AI Ultra** 订阅均可用于 Antigravity，不同档位对应不同的模型访问范围与配额窗口；
+   * **Google Workspace 企业/教育邮箱账号通常不包含个人版 Antigravity 额度**，需通过 Google Cloud / Gemini Enterprise 授权或相应企业计费方案启用。
+3. **配额评估建议**：
+   * 建议先用 Free、Plus 或 Pro 跑通实际工作流；只有频繁遇到限额冷却且明显影响开发效率时，再评估升级更高档位（详见 [Google AI 档位选购指南](./gemini-pro-vs-ultra.md)）。
 
 ---
 
 ## 三、项目级定制：用好 `.agents/` 目录
 
-Antigravity 支持项目级和全局级的规则、技能与 MCP 扩展，让 Agent 越用越懂你的代码库：
+Antigravity 支持在项目仓库和全局配置中定义规则（Rules）、技能（Skills）与 MCP 工具，减少每轮对话重复交代上下文：
 
 ```text
 your-project/
 └── .agents/
-    ├── rules/       # 项目开发规范（编码风格、禁止操作、部署前必须跑哪些测试）
-    ├── skills/      # 可复用的领域技能包（SKILL.md），按需自动加载
+    ├── rules/       # 项目铁律（编码规范、禁令、提交前必跑检查）
+    ├── skills/      # 按需加载的领域技能包（SKILL.md）
     └── ...
 ```
 
 ### 实用建议
 
-* **把团队/个人铁律写进 Rules**：例如「每次修改后必须运行 `npm run build && npm test`」「未经明确要求不要执行 `git push` 或线上部署」「敏感环境变量绝不提交」。
-* **高频命令直接用 Slash Commands**：
-  * `/plan`：复杂改动前先出分步方案，确认后再动手；
-  * `/compact`：长对话上下文快满时主动压缩总结；
-  * `/schedule`：配置定时巡检或延后提醒任务；
-  * `/usage`（CLI）：快速查看当前模型额度消耗情况。
+* **把团队/仓库约束写进 Rules**：例如「修改代码后必须执行 `npm run build && npm test`」「未经明确指令不要执行 `git push` 或生产部署」「严禁将 `.env` 与密钥写入仓库」。
+* **高频使用内置斜杠命令**：
+  * `/plan`：复杂重构前先输出分步方案，确认后再改动代码；
+  * `/compact`：长会话上下文接近上限时主动压缩总结；
+  * `/schedule`：配置定时巡检或延后执行的任务；
+  * `/usage`（CLI）：查看当前周期内的额度消耗情况。
 
 ---
 
-## 四、macOS 上同时使用 2 个 Google Pro 账号怎么不串号？
+## 四、macOS 上同时使用多个 Google 账号怎么避免串号？
 
-由于 Antigravity 在同一系统用户下共用统一本地认证层和 macOS Keychain，**直接多开窗口或同时打开 `Antigravity.app` + `Antigravity IDE.app` 往往会共享登录态甚至互相顶号**。
+由于 Antigravity 在同一系统用户下共用本地认证层和 macOS Keychain，**直接多开窗口或混用 `Antigravity.app` 与 `Antigravity IDE.app` 容易出现登录态覆盖或互相顶号**。
 
-比较稳妥的隔离实践有 3 种：
+较为稳妥的隔离方案：
 
 1. **轻量尝试（`Antigravity IDE` 独立数据目录）**：
    ```bash
    open -n -a "Antigravity IDE" --args --user-data-dir "$HOME/.antigravity-pro2"
    ```
-   *注：若新版本底层认证仍读取共享 `$HOME` 或同一 Keychain 槽位导致串号，请改用下面第 2 种方案。*
-2. **最稳 100% 物理隔离（推荐）：新建第 2 个 macOS 本地用户**
-   * 在「系统设置 → 用户与群组 → 添加用户」新建一个本地账号，配合菜单栏「快速用户切换」使用；
-   * 两个系统用户拥有完全独立的 `$HOME`、`~/.gemini/antigravity` 和系统 Keychain，互不干扰。
-3. **并行改同一个仓库务必用 `git worktree`**：
-   * 千万不要让两个 Agent 同时改同一个本地工作目录，极易互相覆盖文件或触发 `.git/index.lock` 锁冲突。用 `git worktree` 拆成独立目录并行开发：
+   *注：如果当前版本底层认证仍读取共享 `$HOME` 配置或同一 Keychain 槽位导致串号，请改用方案 2。*
+2. **最彻底的物理隔离（推荐）：新建第 2 个 macOS 本地用户**
+   * 在「系统设置 → 用户与群组 → 添加用户」中创建一个独立的本地用户，配合菜单栏「快速用户切换」使用；
+   * 两个系统用户拥有完全独立的 `$HOME`、`~/.gemini/antigravity` 与系统 Keychain，互不干扰。
+3. **并行修改同一仓库时必须使用 `git worktree`**：
+   * 不要让两个 Agent 同时读写同一个工作目录，否则极易覆盖彼此改动或触发 `.git/index.lock` 锁冲突。使用 `git worktree` 拆出独立目录：
    ```bash
    git worktree add ../my-project-2 -b feat-branch-2
    ```
+   完成后可通过 `git worktree list` 查看状态并用 `git worktree remove ../my-project-2` 清理。
 
 ---
 
-## 五、国内使用 Antigravity 常见报错排查
+## 五、国内使用常见报错排查
 
-| 常见问题 | 原因 | 解决方法 |
+| 常见问题 | 常见原因 | 排查与解决方法 |
 | --- | --- | --- |
-| 登录后提示「所在地区暂不支持」 | ① 代理仅开了浏览器规则模式，桌面 App / 终端未走代理；② Google 账号归属地仍为国区 | ① 开启代理的 **TUN / 全局增强模式**，并固定使用美国/日本/新加坡等支持地区节点；② 按 [改区指南](./google-region-and-google-one.md) 检查 `policies.google.com/terms` 并申请改区 |
-| 终端里 `agy` 或子进程连不上网 | 终端未继承系统代理变量 | 启用 TUN 模式，或在 shell 中显式配置 `HTTP_PROXY` / `HTTPS_PROXY` |
-| 浏览器自动化工具连不上本机 Chrome | Chrome 未开启远程调试 | 打开 Google Chrome 访问 `chrome://inspect/#remote-debugging` 并启用远程调试 |
-| 偶尔回复中断或限流 | 当前节点 IP 共享度过高，或触发当前档位短期配额窗口 | 切换干净节点，或等待配额窗口重置；重度开发可考虑升级 [Google AI Pro / Ultra](https://12gpt.com/gemini?utm_source=github&utm_medium=referral&utm_campaign=google-ai) |
+| 登录后提示「所在地区暂不支持」 | ① 代理仅接管浏览器，桌面 App / 终端直连；② Google 账号归属地仍为非支持区 | ① 开启代理的 **TUN / 全局增强模式**，使用美国/日本/新加坡等支持地区稳定节点并重启客户端；② 按 [改区指南](./google-region-and-google-one.md) 检查 `policies.google.com/terms` 并申请改区 |
+| 终端里 `agy` 或子进程连不上网 | 终端未走 TUN，也未设置代理环境变量 | 开启 TUN 模式，或在 shell 中临时设置 `export HTTPS_PROXY=http://127.0.0.1:<port>` 与 `HTTP_PROXY` |
+| 浏览器自动化连不上本机 Chrome | Chrome 未开启远程调试端口 | 在 Chrome 地址栏打开 `chrome://inspect/#remote-debugging` 并启用远程调试 |
+| 对话中途中断或频繁限流 | 共享节点 IP 质量差，或触及当前档位的短期配额窗口 | 优先切换独享/低复用率节点；确认是否触达配额上限（CLI 可用 `/usage` 查看，档位差异见 [选购指南](./gemini-pro-vs-ultra.md)） |
 
 ---
 
-[← 上一篇：Gemini Pro 与 Ultra 选购开通指南](./gemini-pro-vs-ultra.md) | [下一篇：常见问题汇总（FAQ） →](./faq.md)
+[← 上一篇：Google AI Pro / Ultra 全部权益清单与激活手册](./google-ai-benefits.md) | [下一篇：常见问题汇总（FAQ） →](./faq.md)
