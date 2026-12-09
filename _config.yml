@@ -1,0 +1,7 @@
+title: Google AI 实战指南（Gemini / Antigravity / Gmail）
+description: 2026 Google AI 全家桶中文实用指南：Gmail 注册与接码排错、账号改区与 Google One 清理、Gemini Pro / Ultra (5x / 20x) 订阅对比与开通、Google Antigravity IDE / CLI 配置与避坑。
+lang: zh-CN
+theme: jekyll-theme-cayman
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
