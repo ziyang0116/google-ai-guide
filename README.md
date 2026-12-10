@@ -74,6 +74,7 @@
   * Google Antigravity 下载与文档：[antigravity.google/download](https://antigravity.google/download) · [llms.txt](https://antigravity.google/llms.txt)
   * 账号归属地查看与变更申请：[policies.google.com/terms](https://policies.google.com/terms) · [country-association-form](https://policies.google.com/country-association-form)
 * **延伸阅读与补充参考**：
+  * 在线阅读版（GitHub Pages）：[ziyang0116.github.io/google-ai-guide](https://ziyang0116.github.io/google-ai-guide/)
   * 第三方代充服务：[12gpt.com/gemini](https://12gpt.com/gemini?utm_source=github&utm_medium=referral&utm_campaign=google-ai)
 
 ---
