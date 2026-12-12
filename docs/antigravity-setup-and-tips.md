@@ -84,6 +84,7 @@ your-project/
 | 常见问题 | 常见原因 | 排查与解决方法 |
 | --- | --- | --- |
 | 登录后提示「所在地区暂不支持」 | ① 代理仅接管浏览器，桌面 App / 终端直连；② Google 账号归属地仍为非支持区 | ① 开启代理的 **TUN / 全局增强模式**，使用美国/日本/新加坡等支持地区稳定节点并重启客户端；② 按 [改区指南](./google-region-and-google-one.md) 检查 `policies.google.com/terms` 并申请改区 |
+| 能启动但提示 `ineligible` 或没有 `Neon` 等高级模型 | 归属地与订阅正常，但未通过 **18+ 年龄验证**（欧盟等地区仅在个人资料填生日不算验证） | 访问 `https://myaccount.google.com/age-verification` 检查是否提示「需要验证您的年龄」，按页面要求通过信用卡或证件完成核验后再试 |
 | 终端里 `agy` 或子进程连不上网 | 终端未走 TUN，也未设置代理环境变量 | 开启 TUN 模式，或在 shell 中临时设置 `export HTTPS_PROXY=http://127.0.0.1:<port>` 与 `HTTP_PROXY` |
 | 浏览器自动化连不上本机 Chrome | Chrome 未开启远程调试端口 | 在 Chrome 地址栏打开 `chrome://inspect/#remote-debugging` 并启用远程调试 |
 | 对话中途中断或频繁限流 | 共享节点 IP 质量差，或触及当前档位的短期配额窗口 | 优先切换独享/低复用率节点；确认是否触达配额上限（CLI 可用 `/usage` 查看，档位差异见 [选购指南](./gemini-pro-vs-ultra.md)） |

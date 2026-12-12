@@ -68,4 +68,15 @@ Google One 同一账号在同一时间只允许绑定一套有效的计费来源
 
 ---
 
+## Q8：Google One 显示 Pro 已开通、账号归属地也没问题，为什么 Antigravity 还是提示 `ineligible` 或看不到 `Neon` 等高级模型？
+
+如果归属地没问题、Antigravity 也能正常启动，但模型列表里没有高级模型，且提示 `This account is ineligible for higher rate limits through a Google AI plan at this time`，**先查欧盟等地区最常见的卡点：18+ 年龄验证（`age-verification`）**。
+
+在欧盟等地区，Google 合规要求非常严格——**个人资料里填了成年出生日期（例如 1998 年）并不算完成验证**，经常必须通过信用卡或证件核验后才放开开发者高配额：
+
+* 用当前账号直接打开：`https://myaccount.google.com/age-verification`
+* 查看页面是否提示「需要验证您的年龄」；如果显示未验证，Antigravity 就会一直卡在 `ineligible`，完成核验后即可恢复对应权益。
+
+---
+
 [← 返回总目录](../README.md)

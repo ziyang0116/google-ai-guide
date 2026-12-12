@@ -78,6 +78,7 @@ Google 判断账号服务区域不仅看当前出口 IP，还会综合 **Google 
 | 现象 / 报错 | 常见原因 | 建议处理方式 |
 | --- | --- | --- |
 | Antigravity 登录提示区域不支持 | 账号归属地为非支持区，或桌面客户端/终端流量未走代理 | 先查 `policies.google.com/terms` 确认归属地；同时开启代理工具的 TUN / 全局模式后重启客户端 |
+| 归属地正常且已开 Pro，Antigravity 仍提示 `ineligible` 或无高级模型 | 未完成 **18+ 年龄验证**（欧盟等地区仅在资料填了生日不算验证） | 访问 `https://myaccount.google.com/age-verification` 确认是否提示「需要验证您的年龄」，完成信用卡或证件核验即可 |
 | Google Pay 报错 `OR-CCSEH-21` / `OR-IEH-01` | 发卡行拒付、虚拟卡段被风控、账单地址与 IP 地区不一致 | 停止高频重试；核对 `pay.google.com` 付款资料一致性，或改用美区 App Store 礼品卡等独立支付渠道 |
 | 提示已有有效订阅无法切换/升级 | 账号仍有未到期的 Google One、试用期或处于家庭组共享中 | 先检查 `one.google.com` 与 `families.google.com`，按需取消续费、退组或通过 `deleteservices` 清理 |
 
